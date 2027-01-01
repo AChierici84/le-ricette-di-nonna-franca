@@ -9,7 +9,9 @@ import { createRecipe, getRecipeById, listRecipes, updateRecipe } from './db.js'
 const app = express();
 const port = process.env.PORT || 8787;
 const rootDir = path.resolve(process.cwd(), '..');
-const uploadsDir = path.join(rootDir, 'uploads');
+const dataDir = path.resolve(process.env.DATA_DIR || rootDir);
+const uploadsDir = path.join(dataDir, 'uploads');
+const frontendDistDir = path.join(rootDir, 'frontend', 'dist');
 
 if (!fs.existsSync(uploadsDir)) {
   fs.mkdirSync(uploadsDir, { recursive: true });
@@ -385,6 +387,15 @@ app.post('/api/recipes/extract-from-photo', (req, res) => {
   });
 });
 
+app.use(express.static(frontendDistDir));
+app.get('*', (req, res, next) => {
+  if (req.path.startsWith('/api/') || req.path.startsWith('/uploads/')) {
+    return next();
+  }
+
+  return res.sendFile(path.join(frontendDistDir, 'index.html'));
+});
+
 app.listen(port, () => {
-  console.log(`API ricette in ascolto su http://localhost:${port}`);
+  console.log(`App in ascolto sulla porta ${port}`);
 });

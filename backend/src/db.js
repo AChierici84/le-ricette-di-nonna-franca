@@ -3,7 +3,10 @@ import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 
 const rootDir = path.resolve(process.cwd(), '..');
-const dbPath = path.join(rootDir, 'ricette.db');
+const dataDir = path.resolve(process.env.DATA_DIR || rootDir);
+fs.mkdirSync(dataDir, { recursive: true });
+
+const dbPath = path.join(dataDir, 'ricette.db');
 const schemaPath = path.join(rootDir, 'sql', '001_schema.sql');
 
 const db = new DatabaseSync(dbPath);

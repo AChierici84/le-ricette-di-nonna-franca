@@ -1,3 +1,9 @@
+---
+title: Le Ricette di Nonna Franca
+sdk: docker
+app_port: 7860
+---
+
 # Le Ricette di Nonna Franca
 
 App React PWA in stile agenda rossa per sfogliare, cercare e inserire ricette.
@@ -52,3 +58,9 @@ App React PWA in stile agenda rossa per sfogliare, cercare e inserire ricette.
 - Se vuoi dati demo, puoi usare il seed manuale:
 
   sqlite3 ricette.db ".read sql/002_seed_example.sql"
+
+## Deploy su Hugging Face Spaces
+- Lo Space usa il Dockerfile nella root del repository e serve frontend e API sulla porta 7860.
+- Aggiungi `OPENAI_API_KEY` tra i Secrets dello Space per abilitare l'estrazione da foto.
+- Imposta `DATA_DIR` sul percorso del volume persistente dello Space (per esempio `/data`) e carica lì `ricette.db` e la cartella `uploads/`.
+- Il workflow GitHub Actions sincronizza il codice con lo Space. Configura il secret GitHub `HF_TOKEN` con permesso di scrittura sullo Space.
